@@ -1,13 +1,91 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* index.css - replace existing */
+:root{
+  --color-primary: #ff9800;
+  --color-bg: #fafafa;
+  --color-accent: #fff3e0;
+  --color-text: #212121;
+  --color-border: #e0e0e0;
+  --max-col-width: 240px;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
 }
+
+/* navbar */
+.navbar-custom {
+  background: linear-gradient(180deg, rgba(255,152,0,0.95), rgba(255,152,0,0.92));
+  padding: 10px 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* remove default nav list style that caused bullets */
+.navbar-custom .navbar-nav { list-style: none; padding-left: 0; margin: 0; }
+
+/* page card */
+.page-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: #fff;
+  padding: 18px;
+  box-shadow: 0 4px 12px rgba(16,24,40,0.04);
+}
+
+/* table */
+.table thead {
+  background-color: var(--color-accent);
+  border-bottom: 1px solid var(--color-border);
+}
+.table th, .table td {
+  vertical-align: middle;
+  padding: 12px 10px;
+}
+.table tbody tr:hover {
+  background-color: #fff8e1;
+}
+
+/* make long text truncated and readable */
+.truncate {
+  max-width: var(--max-col-width);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+}
+
+/* thumbnail */
+.pet-thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+/* action icons */
+.action-btn {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  margin-left: 6px;
+  color: var(--color-text);
+}
+.action-btn:hover { color: var(--color-primary); }
+
+/* small helpers */
+.header-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+.header-title { margin:0; font-size:1.25rem; font-weight:600; }
+.btn-primary {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: none !important;
+}
+.container { max-width: 1100px; }
